@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" alt="PS5 REBORN" width="440" />
+</p>
+
 # ⚡ PS5 REBORN
 
 ### RESTORE. RECONNECT. REBORN.
@@ -210,9 +214,21 @@ Experience a more complete and connected PlayStation ecosystem, brought together
 
 ## 📸 Screenshots & Showcase
 
-![PS5 REBORN — the restored Welcome Hub on the PlayStation 5 dashboard](docs/screenshots/welcome-hub.png)
+### The restored Welcome Hub
 
-*The restored Welcome Hub, live on the PlayStation 5 dashboard: News (PS5 Scene Wire), Messages, Friend Activity and Online Friends. Personal details are blurred.*
+![The restored Welcome Hub on the PlayStation 5 dashboard](docs/screenshots/welcome-hub.png)
+
+*Live on the PlayStation 5 dashboard: News (PS5 Scene Wire), Messages, Friend Activity and Online Friends. (Personal details blurred.)*
+
+### The Windows companion
+
+<p align="center">
+  <img src="docs/screenshots/app-first-run.png" alt="PS5 REBORN first-run: privacy note and one-click setup" width="400" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/app-window.png" alt="PS5 REBORN companion: Friends, Messages, Party, Trophies, Games" width="430" />
+</p>
+
+*First run explains setup and sends the relay hook with one click — **your PlayStation sign-in never leaves the app**. Friends, Messages, Party, Trophies and more live in one window.*
 
 More screenshots and a demonstration video are on the way.
 
