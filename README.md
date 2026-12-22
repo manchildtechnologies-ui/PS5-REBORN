@@ -210,17 +210,11 @@ Experience a more complete and connected PlayStation ecosystem, brought together
 
 ## 📸 Screenshots & Showcase
 
-*Screenshots and demonstration videos will be added alongside the public release.*
+![PS5 REBORN — the restored Welcome Hub on the PlayStation 5 dashboard](docs/screenshots/welcome-hub.png)
 
-- Restored PlayStation 5 dashboard
-- Welcome Hub functionality
-- Native PlayStation messaging
-- Picture and voice note messaging
-- Restored dashboard widgets
-- PS5 SceneWire news integration
-- Modded Warfare YouTube integration
-- Windows companion application
-- PC-to-console voice communication
+*The restored Welcome Hub, live on the PlayStation 5 dashboard: News (PS5 Scene Wire), Messages, Friend Activity and Online Friends. Personal details are blurred.*
+
+More screenshots and a demonstration video are on the way.
 
 ---
 
