@@ -220,6 +220,16 @@ Experience a more complete and connected PlayStation ecosystem, brought together
 
 *Live on the PlayStation 5 dashboard: News (PS5 Scene Wire), Messages, Friend Activity and Online Friends. (Personal details blurred.)*
 
+### Custom news & video feeds
+
+![Your News on the Welcome Hub — PS5 Scene Wire homebrew news](docs/screenshots/news-feed.png)
+
+*Your News, powered by PS5 Scene Wire: live PlayStation homebrew news right on the dashboard.*
+
+![Modded Warfare video feed on the Welcome Hub](docs/screenshots/modded-warfare.png)
+
+*The Modded Warfare YouTube feed, built into the dashboard — pick the creators and sources you want.*
+
 ### The Windows companion
 
 <p align="center">
@@ -279,6 +289,12 @@ Recognition and appreciation to:
 ## ❤️ Support the Project
 
 PS5 REBORN is a passion project built by enthusiasts, for enthusiasts.
+
+If you'd like to support development directly, you can buy me a coffee:
+
+<p align="center">
+  <a href="https://ko-fi.com/vintendo"><img src="https://img.shields.io/badge/Support%20me%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white&style=for-the-badge" alt="Support Vintendo on Ko-fi" /></a>
+</p>
 
 If you appreciate the work that has gone into this project:
 
