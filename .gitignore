@@ -1,0 +1,8 @@
+# Local build artifacts — release binaries are attached to GitHub Releases, not committed.
+node_modules/
+release/
+dist/
+*.exe
+*.blockmap
+.DS_Store
+Thumbs.db
