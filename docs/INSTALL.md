@@ -16,10 +16,10 @@
 ## Setup
 
 1. Download the app from the [Releases](../../releases) page:
-   **`PS5-REBORN-v1.1.1.exe`** for Windows or **`PS5-REBORN-v1.1.1.AppImage`** for
+   **`PS5-REBORN-v1.1.2.exe`** for Windows or **`PS5-REBORN-v1.1.2.AppImage`** for
    Linux.
 2. Run it. On Linux, make it executable first:
-   `chmod +x PS5-REBORN-v1.1.1.AppImage`. If it does not start, install FUSE 2
+   `chmod +x PS5-REBORN-v1.1.2.AppImage`. If it does not start, install FUSE 2
    (`libfuse2`), or run it with `--appimage-extract-and-run`. On first launch, a welcome window explains that the app will send a
    small helper — the **relay hook** — to your PS5, and that **your PlayStation
    sign-in never leaves the app**.
@@ -40,14 +40,14 @@ The app fills these cards itself. There is nothing else to install.
 - Open **Welcome Hub cards** in the app to add or remove news sites and YouTube
   channels, to update right away, or to turn the feature off. PS5 Scene Wire and
   Modded Warfare are there from the start.
-- On the PS5, the News card's **Options** menu has the same: add a source, refresh, or
-  reload the hub.
+- On the PS5, every card's **Options** menu has **Reload hub**. The News card's menu can
+  also add a source or refresh the news.
 - News and videos update every hour, friends and Wishlist every 15 minutes, while the
   app is running. The app only writes while the PS5 is on its **Home screen with no
   game or app open**, and it keeps a backup on your PC.
 - Open the Welcome Hub once on the PS5 before the first update, so its data exists.
-- **Updating from 1.0.0:** open **PS5 relay settings**, choose **Check PS5**, then
-  **Update payload on PS5**. The cards need the new relay hook.
+- **Updating from an older version:** open **PS5 relay settings**, choose **Check PS5**, then
+  **Update payload on PS5**. The cards and their menus need the new relay hook.
 - **Videos do not play?** The PS5's own YouTube player loads from
   `uvp-liteframes.rnps.dl.playstation.net`. If you use a DNS blocker such as nanoDNS
   that blocks PlayStation addresses, allow that one address. Everything else works
