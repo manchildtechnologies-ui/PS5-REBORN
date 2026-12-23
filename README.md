@@ -8,7 +8,7 @@
 
 **Your Console. Your Experience. Reborn.**
 
-`PLAYSTATION 5` `HOMEBREW` `NATIVE PSN` `WINDOWS COMPANION` `DASHBOARD RESTORATION`
+`PLAYSTATION 5` `HOMEBREW` `NATIVE PSN` `WINDOWS & LINUX COMPANION` `DASHBOARD RESTORATION`
 
 ---
 
@@ -18,9 +18,9 @@
 
 PS5 REBORN is an ambitious community-developed project designed to breathe new life into the PlayStation 5 experience.
 
-More than just another console utility, PS5 REBORN restores native functionality, reconnects players, brings dashboard features back to life, and introduces an entirely new level of connectivity between your PlayStation 5 and Windows PC.
+More than just another console utility, PS5 REBORN restores native functionality, reconnects players, brings dashboard features back to life, and introduces an entirely new level of connectivity between your PlayStation 5 and your PC.
 
-From native PlayStation messaging and voice communication to the Welcome Hub, customizable news feeds, and a dedicated Windows companion application, PS5 REBORN brings the experience back together.
+From native PlayStation messaging and voice communication to the Welcome Hub, customizable news feeds, and a dedicated companion application for Windows and Linux, PS5 REBORN brings the experience back together.
 
 **The console you love. The features you missed. The experience reborn.**
 
@@ -58,7 +58,7 @@ Experience communication beyond the console with integrated voice chat through t
 
 - Native PSN voice communication
 - PC-to-console voice chat
-- Communicate with PlayStation friends directly from Windows
+- Communicate with PlayStation friends directly from your PC
 - Integrated desktop voice communication
 - Cross-device connectivity
 
@@ -125,17 +125,17 @@ Choose the content you want to see instead of being limited to a single news sou
 
 ---
 
-## 🖥️ PS5 REBORN — Windows Companion
+## 🖥️ PS5 REBORN — Windows & Linux Companion
 
 ### The PlayStation Experience. Beyond the Console.
 
-PS5 REBORN includes a dedicated native Windows companion application that brings PlayStation social functionality directly to your desktop.
+PS5 REBORN includes a dedicated companion application for Windows and Linux that brings PlayStation social functionality directly to your desktop.
 
-Designed to deliver a PlayStation mobile companion-style experience on Windows, the application allows you to stay connected with your PlayStation friends without needing to be in front of your console.
+Designed to deliver a PlayStation mobile companion-style experience on your PC, the application allows you to stay connected with your PlayStation friends without needing to be in front of your console.
 
 This isn't just a dashboard viewer. It's a dedicated companion experience.
 
-### Windows Companion Features
+### Companion Features
 
 - Native PlayStation messaging
 - Send and receive pictures
@@ -144,12 +144,13 @@ This isn't just a dashboard viewer. It's a dedicated companion experience.
 - Native PSN voice communication
 - PC-to-console voice chat
 - Integrated social features
-- Dedicated Windows interface
+- Fills in the Welcome Hub's news, video, friends and Wishlist cards
+- Dedicated Windows and Linux app
 - Cross-device communication
 
 ### 🎧 Talk Beyond the Console
 
-Communicate directly with PlayStation console users from your Windows PC through native PSN voice communication.
+Communicate directly with PlayStation console users from your PC through native PSN voice communication.
 
 Stay connected while working, gaming on your PC, or simply spending time away from your console.
 
@@ -179,7 +180,8 @@ Stay connected while working, gaming on your PC, or simply spending time away fr
 | YouTube integration | ✅ Enabled |
 | Custom YouTube channels | ✅ Enabled |
 | Modded Warfare video feed | ✅ Enabled |
-| Native Windows companion | ✅ Enabled |
+| Windows companion | ✅ Enabled |
+| Linux companion (AppImage) | ✅ Enabled |
 | Desktop messaging | ✅ Enabled |
 | Desktop picture messaging | ✅ Enabled |
 | Desktop voice notes | ✅ Enabled |
@@ -230,7 +232,7 @@ Experience a more complete and connected PlayStation ecosystem, brought together
 
 *The Modded Warfare YouTube feed, built into the dashboard — pick the creators and sources you want.*
 
-### The Windows companion
+### The companion app
 
 <p align="center">
   <img src="docs/screenshots/app-first-run.png" alt="PS5 REBORN first-run: privacy note and one-click setup" width="400" />
@@ -246,11 +248,11 @@ More screenshots and a demonstration video are on the way.
 
 ## 📦 Downloads & Installation
 
-Release packages, installation instructions, and setup documentation will be made available alongside the public release.
+Get the Windows app or the Linux AppImage from the [Releases](../../releases) page, then follow the [installation guide](docs/INSTALL.md).
 
 ### Compatibility
 
-Supported firmware versions, console requirements, Windows requirements, and known limitations will be documented in the release notes.
+A jailbroken PS5 on firmware 13.60, and a PC with Windows 10 or 11 or 64-bit Linux. Known limitations are in the release notes.
 
 Please review all documentation before installing or using PS5 REBORN.
 
