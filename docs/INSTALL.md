@@ -9,7 +9,8 @@
 - *(Optional)* Payload Manager, so the relay hook can auto-start with the console.
 
 **A PC**
-- Windows 10 or 11, or 64-bit Linux.
+- Windows 10 or 11, or 64-bit Linux. There is also an untried
+  [test version](#mac-test-version) for Macs with macOS 11 or later.
 - On the **same home network** as your PS5 (same router/subnet).
 
 ## Setup
@@ -51,6 +52,26 @@ The app fills these cards itself. There is nothing else to install.
   `uvp-liteframes.rnps.dl.playstation.net`. If you use a DNS blocker such as nanoDNS
   that blocks PlayStation addresses, allow that one address. Everything else works
   with a stock setup.
+
+## Mac (test version)
+
+The Mac app is new and has not been tried on a real Mac yet. If you run it, please open an
+issue and say what worked and what did not.
+
+1. Download the zip for your Mac from the [Releases](../../releases) page:
+   **`mac-apple-silicon`** for M1 and newer, **`mac-intel`** for older Macs. Open it and
+   move **PS5 REBORN** to your **Applications** folder.
+2. Open the app. macOS stops it the first time, because it is not registered with Apple.
+   Only continue if you got it from this project's Releases page.
+   - **macOS 15 or later:** open **System Settings**, then **Privacy & Security**, scroll
+     down and click **Open Anyway**.
+   - **macOS 11 to 14:** right-click the app, choose **Open**, then **Open** again.
+3. Allow it to find devices on your **local network** (it needs that to reach your PS5),
+   to use the **microphone** for party voice, and to receive incoming connections if the
+   firewall asks. macOS may also ask for your password so the app can keep your sign-in
+   encrypted in the Keychain.
+
+Everything else works as described on this page.
 
 ## Party voice
 

@@ -182,6 +182,7 @@ Stay connected while working, gaming on your PC, or simply spending time away fr
 | Modded Warfare video feed | ✅ Enabled |
 | Windows companion | ✅ Enabled |
 | Linux companion (AppImage) | ✅ Enabled |
+| Mac companion | 🧪 Test version |
 | Desktop messaging | ✅ Enabled |
 | Desktop picture messaging | ✅ Enabled |
 | Desktop voice notes | ✅ Enabled |
@@ -248,7 +249,7 @@ More screenshots and a demonstration video are on the way.
 
 ## 📦 Downloads & Installation
 
-Get the Windows app or the Linux AppImage from the [Releases](../../releases) page, then follow the [installation guide](docs/INSTALL.md).
+Get the Windows app, the Linux AppImage or the Mac test version from the [Releases](../../releases) page, then follow the [installation guide](docs/INSTALL.md).
 
 ### Compatibility
 
