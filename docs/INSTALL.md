@@ -15,10 +15,10 @@
 ## Setup
 
 1. Download the app from the [Releases](../../releases) page:
-   **`PS5-REBORN-v1.1.0.exe`** for Windows or **`PS5-REBORN-v1.1.0.AppImage`** for
+   **`PS5-REBORN-v1.1.1.exe`** for Windows or **`PS5-REBORN-v1.1.1.AppImage`** for
    Linux.
 2. Run it. On Linux, make it executable first:
-   `chmod +x PS5-REBORN-v1.1.0.AppImage`. If it does not start, install FUSE 2
+   `chmod +x PS5-REBORN-v1.1.1.AppImage`. If it does not start, install FUSE 2
    (`libfuse2`), or run it with `--appimage-extract-and-run`. On first launch, a welcome window explains that the app will send a
    small helper — the **relay hook** — to your PS5, and that **your PlayStation
    sign-in never leaves the app**.
@@ -52,40 +52,18 @@ The app fills these cards itself. There is nothing else to install.
   that blocks PlayStation addresses, allow that one address. Everything else works
   with a stock setup.
 
-## Getting your device ID (for party voice)
+## Party voice
 
-Most of PS5 REBORN works the moment you sign in — **messaging, friends, and
-presence need nothing extra**. Only **party voice** needs one more thing: your
-PlayStation **device ID** (duid). Without it, PlayStation hands the app a basic
-token that the party/voice service turns away, so voice won't connect.
+Sign in, open **Party**, and start or join a party. There is nothing else to set up: the
+app makes its own device ID the first time you sign in and keeps it on your computer. It
+is sent only to PlayStation.
 
-Your device ID is personal — it belongs to **your** PlayStation App and your
-account. The app can't invent one for you, and you should never use someone
-else's. You capture your own once, from a real PlayStation App sign-in:
-
-1. Install a network inspector on a phone or PC that has the official
-   **PlayStation App** — for example [mitmproxy](https://mitmproxy.org),
-   Fiddler, or Charles — and route the PlayStation App through it.
-   *(On Android you can skip the proxy and read it from `logcat` instead.)*
-2. Sign in to the **PlayStation App** while it's being watched.
-3. In the captured traffic, find the sign-in request to a PlayStation
-   `.../authorize?...` address. Its web address contains **`duid=`** followed by
-   a long value. That value is your device ID — copy it.
-
-Then give it to PS5 REBORN in **any one** of these ways:
-
-- **Easiest:** in the app's PSN area, click **Import device ID** and pick a text
-  file that contains a line like `duid: 'your-value-here'`. The app stores it
-  privately on your own PC.
-- Set an environment variable **`PSN_DUID`** to your value before starting the app.
-- On Windows, put the value in the file
-  `%LOCALAPPDATA%\PS5-SPRX-Explorer\psn-duid.txt`.
-
-Your device ID is stored only on your own computer and sent only to PlayStation's
-sign-in.
-
-> If party voice still won't connect after this, sign out and back in so the app
-> picks up a fresh token with the device ID attached.
+- **Signed in with version 1.1.0 or older?** Sign out and sign in again once if the app
+  asks you to.
+- **Stuck on "Connecting"?** Close every other copy of the app, on this and other PCs.
+  PlayStation sends party events only to the newest connection.
+- **Already have your own device ID?** It is still used. You can add one with **Import
+  device ID**, then sign out and sign in again.
 
 ## Keeping it running
 
