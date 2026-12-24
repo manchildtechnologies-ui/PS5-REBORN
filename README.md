@@ -8,7 +8,111 @@
 
 **Your Console. Your Experience. Reborn.**
 
-`PLAYSTATION 5` `HOMEBREW` `NATIVE PSN` `WINDOWS & LINUX COMPANION` `DASHBOARD RESTORATION`
+`PLAYSTATION 5` `HOMEBREW` `NATIVE PSN` `STANDALONE` `WINDOWS & LINUX COMPANION` `DASHBOARD RESTORATION`
+
+---
+
+## 🚀 2.0 is here: no computer needed
+
+**PS5 REBORN now runs entirely on your PS5.** Start one file, scan a QR code with your phone, and your friends, messages, parties and news are back on the PS5's own main screen.
+
+<p align="center">
+  <img src="docs/screenshots/standalone-home.jpg" alt="The PS5 REBORN app running on a PS5" width="900" />
+</p>
+
+<p align="center">
+  <b><a href="../../releases/latest">⬇️ Download 2.0</a></b> &nbsp;•&nbsp; <b><a href="docs/INSTALL.md">📖 Install it</a></b> &nbsp;•&nbsp; <b><a href="docs/releases/v2.0.0.md">🆕 What's new</a></b>
+</p>
+
+> For a jailbroken PS5 on firmware **13.60**.
+
+### 🤝 Huge shout-out to geodox
+
+PS5 REBORN would not be what it is without **geodox**, whose code and knowledge are a big part of this project. Thank you!
+
+---
+
+## ⚡ Faster. Simpler. Better.
+
+| | With the PC app (1.x) | **Standalone (2.0)** |
+|---|---|---|
+| Needs a computer running | Yes, the whole time | **No** |
+| Runs on | Your PC and your PS5 | **Your PS5 only** |
+| Path to PlayStation | PS5 → your PC → PlayStation | **PS5 → PlayStation, nothing in between** |
+| To start it | Turn on the PC, open the app, load the add-on | **Start one file** |
+| Setup | Type in your PS5's address and allow the app through your firewall | **Scan a QR code** |
+| Turn off the PC | Messages and cards stop | **Nothing changes** |
+| Message pop-ups on the TV | No | **Yes** |
+| Your games in one place on the PS5 | No | **Gaming Hub** |
+
+**Why it's faster:** your PS5 talks to PlayStation by itself instead of sending everything through a computer first. It also asks the console to connect right away, so in our tests live messages were ready **within seconds** of starting it. Before, the console could wait minutes before it tried again.
+
+---
+
+## 🆕 What's new in 2.0
+
+- 🎮 **Runs on the PS5.** One file, `reborn.elf`, does the whole job in the background
+- 📱 **Sign in with your phone.** You sign in on PlayStation's own website. REBORN never sees your password
+- 🔔 **Message pop-ups** while you're on the PS5
+- 😂 **Stickers and reactions** in the PS5's own Messages
+- 🎙️ **Parties and voice chat** with no PC in the middle
+- 📰 **News and YouTube cards** filled by the PS5 itself
+- 🕹️ **Gaming Hub:** every game you own or have installed, with favorites and trophies
+- 🔑 **Remember my sign-in** after a restart, if you want it
+- 🏠 **Welcome Hub** turned on for you
+- ✨ **A brand-new PS5 app** with an opening video, live lightning and an animated sign-in screen
+- 🤫 **And an Easter egg.** We're not saying what it is, or how to find it
+
+---
+
+## 📸 See it in action
+
+> 🎨 **Will it change my icons? No.** The custom icons and background in these screenshots are Vintendo's own setup. They are **not included**, and PS5 REBORN does not replace yours. It only adds its own app to your Home screen.
+
+### Your Welcome Hub, alive again
+
+![PlayStation Plus, Online Friends and Friend Activity on the Welcome Hub](docs/screenshots/v2-welcome-hub.jpg)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/v2-popup.jpg" alt="Message pop-ups" /><br /><b>Message pop-ups</b><br />New messages pop up on your TV.</td>
+    <td width="50%"><img src="docs/screenshots/v2-stickers.jpg" alt="Stickers and reactions" /><br /><b>Stickers and reactions</b><br />In the PS5's own Messages.</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/v2-party.jpg" alt="Parties" /><br /><b>Parties</b><br />Voice chat from the PS5's own party screen.</td>
+    <td width="50%"><img src="docs/screenshots/v2-cards.jpg" alt="Friends, Store, News and Wishlist" /><br /><b>Friends, Store, News and Wishlist</b><br />The cards fill in by themselves.</td>
+  </tr>
+</table>
+
+### News and YouTube, right on your main screen
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/v2-your-news.jpg" alt="Your news" /><br /><b>Your news</b><br />PS5 Scene Wire is built in.</td>
+    <td width="50%"><img src="docs/screenshots/v2-youtube.jpg" alt="Your YouTube channels" /><br /><b>Your YouTube channels</b><br />Modded Warfare is built in.</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/v2-news-sources.jpg" alt="Add your own" /><br /><b>Add your own</b><br />Any YouTube channel, news site or RSS feed.</td>
+    <td width="50%"><img src="docs/screenshots/v2-options-menu.jpg" alt="One button away" /><br /><b>One button away</b><br />Press Options on a card.</td>
+  </tr>
+</table>
+
+### The PS5 REBORN app
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/v2-sign-in.jpg" alt="Sign in with your phone" /><br /><b>Sign in with your phone</b><br />Scan the code. No typing on the TV.</td>
+    <td width="50%"><img src="docs/screenshots/standalone-gaming-hub.jpg" alt="Gaming Hub" /><br /><b>Gaming Hub</b><br />Your games, favorites and trophies.</td>
+  </tr>
+</table>
+
+*Friends' names are blurred. The PS5 REBORN app is shown with made-up games and a sample code.*
 
 ---
 
@@ -18,9 +122,9 @@
 
 PS5 REBORN is an ambitious community-developed project designed to breathe new life into the PlayStation 5 experience.
 
-More than just another console utility, PS5 REBORN restores native functionality, reconnects players, brings dashboard features back to life, and introduces an entirely new level of connectivity between your PlayStation 5 and your PC.
+More than just another console utility, PS5 REBORN restores native functionality, reconnects players, brings dashboard features back to life, and now does it all on the console itself, with no computer needed.
 
-From native PlayStation messaging and voice communication to the Welcome Hub, customizable news feeds, and a dedicated companion application for Windows and Linux, PS5 REBORN brings the experience back together.
+From native PlayStation messaging and voice communication to the Welcome Hub, customizable news feeds, and an optional companion app for Windows and Linux, PS5 REBORN brings the experience back together.
 
 **The console you love. The features you missed. The experience reborn.**
 
@@ -125,11 +229,11 @@ Choose the content you want to see instead of being limited to a single news sou
 
 ---
 
-## 🖥️ PS5 REBORN — Windows & Linux Companion
+## 🖥️ PS5 REBORN — Windows & Linux Companion (optional)
 
 ### The PlayStation Experience. Beyond the Console.
 
-PS5 REBORN includes a dedicated companion application for Windows and Linux that brings PlayStation social functionality directly to your desktop.
+You no longer need it, but PS5 REBORN also has a dedicated companion application for Windows and Linux that brings PlayStation social functionality directly to your desktop.
 
 Designed to deliver a PlayStation mobile companion-style experience on your PC, the application allows you to stay connected with your PlayStation friends without needing to be in front of your console.
 
@@ -162,6 +266,12 @@ Stay connected while working, gaming on your PC, or simply spending time away fr
 
 | Feature | Status |
 |---|---|
+| Standalone on the PS5, no PC needed | ✅ New in 2.0 |
+| Sign in with your phone | ✅ New in 2.0 |
+| Message pop-ups | ✅ New in 2.0 |
+| Stickers and reactions | ✅ New in 2.0 |
+| Gaming Hub | ✅ New in 2.0 |
+| Easter egg | 🤫 Find it |
 | Welcome Hub restoration | ✅ Enabled |
 | Stock dashboard widgets | ✅ Enabled |
 | Native widget repopulation | ✅ Enabled |
@@ -215,25 +325,7 @@ Experience a more complete and connected PlayStation ecosystem, brought together
 
 ---
 
-## 📸 Screenshots & Showcase
-
-### The restored Welcome Hub
-
-![The restored Welcome Hub on the PlayStation 5 dashboard](docs/screenshots/welcome-hub.png)
-
-*Live on the PlayStation 5 dashboard: News (PS5 Scene Wire), Messages, Friend Activity and Online Friends. (Personal details blurred.)*
-
-### Custom news & video feeds
-
-![Your News on the Welcome Hub — PS5 Scene Wire homebrew news](docs/screenshots/news-feed.png)
-
-*Your News, powered by PS5 Scene Wire: live PlayStation homebrew news right on the dashboard.*
-
-![Modded Warfare video feed on the Welcome Hub](docs/screenshots/modded-warfare.png)
-
-*The Modded Warfare YouTube feed, built into the dashboard — pick the creators and sources you want.*
-
-### The companion app
+## 🖥️ The companion app
 
 <p align="center">
   <img src="docs/screenshots/app-first-run.png" alt="PS5 REBORN first-run: privacy note and one-click setup" width="400" />
@@ -243,17 +335,19 @@ Experience a more complete and connected PlayStation ecosystem, brought together
 
 *First run explains setup and sends the relay hook with one click — **your PlayStation sign-in never leaves the app**. Friends, Messages, Party, Trophies and more live in one window.*
 
-More screenshots and a demonstration video are on the way.
+A demonstration video is on the way.
 
 ---
 
 ## 📦 Downloads & Installation
 
-Get the Windows app, the Linux AppImage or the Mac test version from the [Releases](../../releases) page, then follow the [installation guide](docs/INSTALL.md).
+**For the PS5 alone (recommended):** get `PS5-REBORN-v2.0.0-PS5.zip` from the [latest release](../../releases/latest), then follow the [installation guide](docs/INSTALL.md).
+
+**With a PC:** get the Windows app, the Linux AppImage or the Mac test version from [v1.1.2](../../releases/tag/v1.1.2).
 
 ### Compatibility
 
-A jailbroken PS5 on firmware 13.60, and a PC with Windows 10 or 11 or 64-bit Linux. Known limitations are in the release notes.
+A jailbroken PS5 on firmware 13.60. The PC app needs Windows 10 or 11 or 64-bit Linux. Known limitations are in the release notes.
 
 Please review all documentation before installing or using PS5 REBORN.
 

@@ -113,3 +113,25 @@ THIS IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRE
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ```
+
+---
+
+# Standalone Console Edition (version 2.0.0)
+
+The full licence texts are in the `licenses` folder of the PS5 download, and in the app's own
+`notices` folder.
+
+- **PS5 React**, the framework of the PS5 app. GNU GPL, version 3 or later.
+  PS5 React: created by half144 and PS5 React contributors. <https://github.com/half144/ps5-react>
+- **PS5 payload SDK** by John Törnblom and contributors. GNU GPL, version 3 or later.
+  <https://github.com/ps5-payload-dev/sdk>
+- **QuickJS-ng** by Fabrice Bellard, Charlie Gordon and contributors. MIT License.
+- **curl**, **OpenSSL**, **zlib**, **Zstandard**, **libpsl** and the **Public Suffix List**, each under
+  its own licence.
+- **FFmpeg** 7.1.5, which plays the opening video in the app. GNU LGPL, version 3 or later.
+- **noble-ciphers** by Paul Miller, on the phone's sign-in page. MIT License.
+- **QR Code Generator for JavaScript** by Kazuhiko Arase. MIT License.
+- **stb_image**, **stb_image_write** and **stb_truetype** by Sean Barrett. MIT License or public domain.
+- **Fonts** under the SIL Open Font License: Inter, and the font of the news pictures.
+- **Mozilla's list of root certificates**. Mozilla Public License 2.0.
+- **WelcomeHubActivator** and **SQLite**, as named above.

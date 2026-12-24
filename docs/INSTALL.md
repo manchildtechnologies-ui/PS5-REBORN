@@ -1,5 +1,85 @@
 # PS5 REBORN — Installation & Setup
 
+There are two ways to use PS5 REBORN. **Use one or the other, not both at once.**
+
+- **[Standalone](#standalone-no-pc-needed)** (version 2.0.0): runs on the PS5 itself. Recommended.
+- **[With the PC app](#with-the-pc-app)** (version 1.1.2): also gives you messages and voice
+  chat on your computer.
+
+---
+
+# Standalone (no PC needed)
+
+## What you need
+
+- A jailbroken PS5 on firmware **13.60**. Other firmwares will not work.
+- **kstuff** and **ShadowMountPlus** running, so the PS5 can open homebrew apps.
+- **Payload Manager**, or another way to start an ELF file.
+- A way to copy files to the PS5, such as an FTP server on the console.
+- A phone on the **same Wi-Fi** as your PS5, for signing in.
+
+You need a computer only once, to copy the files.
+
+## Install
+
+1. Download **`PS5-REBORN-v2.0.0-PS5.zip`** from the [Releases](../../../releases) page and unzip it.
+2. Copy the whole **`PPSA99175`** folder to **`/data/homebrew/`** on your PS5. ShadowMountPlus
+   then adds **PS5 REBORN** to your Home screen.
+3. Copy **`reborn.elf`** to your payloads in Payload Manager.
+4. Start **`reborn.elf`** from Payload Manager. It keeps running in the background.
+5. Open **PS5 REBORN** on the Home screen and choose **Sign in with your phone**.
+6. Scan the QR code and follow the three steps on your phone. You sign in on PlayStation's own
+   website, and your phone sends the sign-in key to your PS5, encrypted.
+7. Go back to the Home screen. Your cards fill in. You can close the app.
+
+## Settings in the app
+
+- **Gaming Hub:** your games, favorites and trophies.
+- **News and YouTube cards:** turns the News and video cards on.
+- **Remember my sign-in:** keeps you signed in after a restart. It is off until you turn it on,
+  because it stores your sign-in on the PS5. Leave it off if others can get into your PS5's files.
+- **Keep the Welcome Hub on:** turns the Welcome Hub on, or leaves it as it is.
+- **Stop the service:** stops everything until you start `reborn.elf` again.
+
+## After a restart
+
+Start `reborn.elf` from Payload Manager again. If **Remember my sign-in** is off, sign in again too.
+
+## Coming from the PC app
+
+1. Close PS5 REBORN on your PC.
+2. Remove `psn_relay_hook` from **Autoload** in Payload Manager. It is built into `reborn.elf`.
+3. Restart your PS5, then follow **Install** above.
+
+## Updating
+
+Choose **Stop the service** in the app and close the app. Replace the `PPSA99175` folder and
+`reborn.elf`, restart the PS5, then start `reborn.elf`.
+
+## Something not working?
+
+- **"The REBORN service is not running":** start `reborn.elf` in Payload Manager.
+- **The phone page does not open:** check that your phone is on the same Wi-Fi as the PS5, not on
+  mobile data or a guest network.
+- **Live updates stay on "Connecting…":** close PS5 REBORN on your PC and the PlayStation App on
+  your phone. PlayStation sends live updates only to the newest connection.
+- **Some pictures or videos are missing:** a DNS blocker on your PS5, such as nanoDNS, may block
+  them. You can allow `image.api.playstation.com` for pictures and
+  `uvp-liteframes.rnps.dl.playstation.net` for YouTube videos. Keep everything else blocked.
+
+## Your privacy
+
+- Your sign-in stays on your PS5. Nothing is sent to us.
+- REBORN talks to PlayStation, to the news sites and YouTube channels on your cards, and to
+  Cloudflare (`1.1.1.1`) to look up addresses.
+- **Never share the files in `/data/reborn-poc` or your sign-in key.** They can open your account.
+
+---
+
+# With the PC app
+
+This is version **1.1.2**. Get it from the [v1.1.2 release](../../../releases/tag/v1.1.2).
+
 ## What you need
 
 **PlayStation 5**
@@ -15,7 +95,7 @@
 
 ## Setup
 
-1. Download the app from the [Releases](../../releases) page:
+1. Download the app from the [v1.1.2 release](../../../releases/tag/v1.1.2):
    **`PS5-REBORN-v1.1.2.exe`** for Windows or **`PS5-REBORN-v1.1.2.AppImage`** for
    Linux.
 2. Run it. On Linux, make it executable first:
@@ -58,7 +138,7 @@ The app fills these cards itself. There is nothing else to install.
 The Mac app is new and has not been tried on a real Mac yet. If you run it, please open an
 issue and say what worked and what did not.
 
-1. Download the zip for your Mac from the [Releases](../../releases) page:
+1. Download the zip for your Mac from the [Releases](../../../releases/tag/v1.1.2) page:
    **`mac-apple-silicon`** for M1 and newer, **`mac-intel`** for older Macs. Open it and
    move **PS5 REBORN** to your **Applications** folder.
 2. Open the app. macOS stops it the first time, because it is not registered with Apple.
