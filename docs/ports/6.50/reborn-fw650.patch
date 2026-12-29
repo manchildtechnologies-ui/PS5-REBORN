@@ -1,0 +1,250 @@
+--- a/psn_relay_hook.c	2026-12-24 16:29:48.000000000 +0000
++++ psn_relay_hook.c	2026-12-27 00:37:02.061700935 +0000
+@@ -66,6 +66,19 @@
+ #include <ps5/kernel.h>
+ #include <ps5/mdbg.h>
+ 
++#ifdef REBORN_STATUS_SOCK
++/* Serve the status report on a TCP port the PC connects to, for loaders that do
++ * not echo a payload's stdout back over their own socket. */
++#include <unistd.h>
++#include <sys/select.h>
++#include <sys/socket.h>
++#include <netinet/in.h>
++#include <arpa/inet.h>
++#ifndef REBORN_STATUS_PORT
++#define REBORN_STATUS_PORT 9122
++#endif
++#endif
++
+ #include "relay_stubs.h"
+ #include "shelf_name.h"
+ #include "welcome_hub.h"
+@@ -77,6 +90,31 @@
+  *   libcurl.sprx         PH[0] fsz=0x8b53e -> aligned 0x8c000 (cave @ +0x8b560, 2720 bytes)
+  *   libSceHttp2.sprx     PH[0] fsz=0x2a18e -> aligned 0x2c000 (cave @ +0x2a1a0, 7776 bytes)
+  */
++#ifdef REBORN_FW_650
++/* Firmware 6.50 (from the console's decrypted modules). cave offset =
++ * align_up(PH[0].filesz, 0x20) in each module. On 6.50 the libcurl and
++ * libSceHttp code segments pack too tightly against their page boundary to
++ * hold their caves (libcurl: 1728 B free, needs 2304; libSceHttp: 640 B free,
++ * needs 2920), so both are relocated into the libSceNpManager cave, which has
++ * 12544 B free. See shellcore_open() and install_shellui(). */
++#define NP_CAVE_OFFSET    0x40f00u  /* PH0.filesz 0x40ee2 -> page 0x44000, 12544 B free */
++#define NP_CAVE_SIZE      0x6c0u
++#define CURL_CAVE_OFFSET  0x40f00u  /* not used directly on 6.50 (curl cave relocated) */
++#define CURL_CAVE_SIZE    0xa80u
++#define HTTP2_CAVE_OFFSET 0x26de0u  /* PH0.filesz 0x26dc2 -> page 0x28000, 4640 B free */
++#define HTTP2_CAVE_SIZE   0xa80u
++#define STICKER_HELPER_SIZE 0x300u /* more than sticker_rewrite_url_impl needs */
++#define HTTP1_CAVE_OFFSET 0x40f00u  /* 6.50: http1 cave relocated into libSceNpManager */
++/* libSceNpManager sub-cave for the relocated libcurl cave: right after np_cave_t
++ * (sizeof == 0x210), aligned to 0x20. np_cave + curl_cave both live in the 12544 B
++ * of libSceNpManager page padding (ends 0x41a20 < 0x44000). */
++#define CURL_SUBCAVE_NP_OFFSET (((NP_CAVE_OFFSET) + 0x210u + 0x1fu) & ~0x1fu)
++#else
++/* Verified on both 13.20 and 13.60:
++ *   libSceNpManager.sprx PH[0] fsz=0x4390e -> aligned 0x44000 (cave @ +0x43920, 1760 bytes)
++ *   libcurl.sprx         PH[0] fsz=0x8b53e -> aligned 0x8c000 (cave @ +0x8b560, 2720 bytes)
++ *   libSceHttp2.sprx     PH[0] fsz=0x2a18e -> aligned 0x2c000 (cave @ +0x2a1a0, 7776 bytes)
++ */
+ #define NP_CAVE_OFFSET    0x43920u
+ #define NP_CAVE_SIZE      0x6c0u
+ #define CURL_CAVE_OFFSET  0x8b560u
+@@ -86,6 +124,7 @@
+ #define STICKER_HELPER_SIZE 0x300u /* more than sticker_rewrite_url_impl needs */
+ /* libSceHttp.sprx PH[0] fsz=0x2d8de -> aligned 0x30000 (cave @ +0x2d8e0, 10016 bytes), 13.20 and 13.60 */
+ #define HTTP1_CAVE_OFFSET 0x2d8e0u
++#endif
+ 
+ static const uint8_t NP_ORIG_PROLOGUE[6]    = { 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57 };
+ static const uint8_t CURL_ORIG_PROLOGUE[5]  = { 0x55, 0x48, 0x89, 0xe5, 0x53 };
+@@ -441,7 +480,11 @@
+     ps_ssl_insecure[];
+ 
+ #define PUSH_MAGIC_BASE   0x5ac0de5a5ac0de00ULL
+-#define SC_WSNET_VTABLE   0x203c570u /* SceNpWsNetImpl vtable (RW data, relocated) */
++#ifdef REBORN_FW_650
++#define SC_WSNET_VTABLE   0x1b29b90u /* 6.50 SceNpWsNetImpl vtable (confirmed by live scan; 37/38 match, span 0x4b0) */
++#else
++#define SC_WSNET_VTABLE   0x203c570u /* 13.20/13.60 SceNpWsNetImpl vtable (RW data, relocated) */
++#endif
+ #define SC_VTABLE_SLOTS   39
+ #define SC_FIRST_PATCHED  16
+ #define SC_PATCHED_SLOTS  12         /* slots 16..27 */
+@@ -468,9 +511,22 @@
+   0xf16690, 0xf166a0, 0xf166b0, 0xf166c0, 0xf166d0, 0xf166e0, 0xf166f0,
+ };
+ 
++/* 6.50: extracted from the console's decrypted SceShellCore.elf. The vtable
++ * lives at SC_WSNET_VTABLE (0x1b29b90, different from 13.x); these are the 39
++ * method RVAs. Located by matching the 13.60 inter-slot delta pattern (37/38
++ * gaps identical, a unique run in the binary). */
++static const uint32_t SC_VTABLE_6_50[SC_VTABLE_SLOTS] = {
++  0xc0bf30, 0xc0bf50, 0xc0bf80, 0xc0bfc0, 0xc0c000, 0xc0c010, 0xc0c030, 0xc0c040,
++  0xc0c060, 0xc0c070, 0xc0c080, 0xc0c0a0, 0xc0c0b0, 0xc0c0c0, 0xc0c0e0, 0xc0c100,
++  0xc0c120, 0xc0c160, 0xc0c170, 0xc0c180, 0xc0c190, 0xc0c1a0, 0xc0c1b0, 0xc0c210,
++  0xc0c260, 0xc0c2c0, 0xc0c300, 0xc0c330, 0xc0c340, 0xc0c350, 0xc0c360, 0xc0c370,
++  0xc0c380, 0xc0c390, 0xc0c3a0, 0xc0c3b0, 0xc0c3c0, 0xc0c3d0, 0xc0c3e0,
++};
++
+ static const struct { const char *name; const uint32_t *vt; } SC_VTABLES[] = {
+   { "13.20", SC_VTABLE_13_20 },
+   { "13.60", SC_VTABLE_13_60 },
++  { "6.50",  SC_VTABLE_6_50  },
+ };
+ 
+ typedef struct {
+@@ -515,7 +571,21 @@
+     fprintf(stderr, "push: failed to resolve SceShellCore base or sceHttpCreateConnectionWithURL\n");
+     return -1;
+   }
++#ifdef REBORN_FW_650
++  /* 6.50: libSceHttp has no page-slack for the cave, so put it in
++   * libSceNpManager, which is also loaded in SceShellCore. */
++  uint32_t h_np_sc = 0;
++  uint64_t np_base_sc = (kernel_dynlib_handle(sc->pid, "libSceNpManager.sprx", &h_np_sc) == 0)
++                        ? (uint64_t)kernel_dynlib_mapbase_addr(sc->pid, h_np_sc) : 0;
++  if (!np_base_sc) {
++    fprintf(stderr, "push: libSceNpManager not found in SceShellCore (needed for the relocated 6.50 cave)\n");
++    return -1;
++  }
++  sc->cave_va = np_base_sc + HTTP1_CAVE_OFFSET;
++  (void)http_base;
++#else
+   sc->cave_va = http_base + HTTP1_CAVE_OFFSET;
++#endif
+   if (mdbg_copyout(sc->pid, (intptr_t)(sc->base + SC_WSNET_VTABLE), sc->slots, sizeof(sc->slots)) != 0 ||
+       mdbg_copyout(sc->pid, (intptr_t)sc->cave_va, &sc->cave, sizeof(sc->cave)) != 0) {
+     fprintf(stderr, "push: failed to read SceShellCore state\n");
+@@ -593,7 +663,13 @@
+ #define PUSH_WAITING       2u
+ #define KICK_MS            5000
+ _Static_assert((SC_USLEEP_GOT & 7) == 0 && (SC_SPARE_DATA & 7) == 0, "one write");
++#ifndef REBORN_FW_650
+ _Static_assert(HTTP1_CAVE_OFFSET + sizeof(http1_cave_t) <= HTTP1_KICK_OFFSET, "the caves are apart");
++#else
++/* 6.50: the http1 cave is relocated into libSceNpManager and the kick stub
++ * (13.60-only, inert here) is not used, so this adjacency assert does not apply. */
++_Static_assert(HTTP1_CAVE_OFFSET + sizeof(http1_cave_t) <= 0x44000u, "http1 cave fits NpManager page");
++#endif
+ static const uint8_t PUSH_NOW_CODE[48] = {
+   0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x53, 0x48, 0x83, 0xec, 0x28, 0x4c, 0x8b, 0x3d,
+   0x3c, 0xe5, 0x36, 0x01, 0x49, 0x89, 0xfe, 0x48, 0x8d, 0x7d, 0xc0, 0xbe, 0x06, 0x00, 0x00, 0x00,
+@@ -1008,6 +1084,100 @@
+   int port = 8741;
+   uint64_t account_id = 0;
+ 
++#ifdef REBORN_SCAN_VTABLE
++  /* Read-only: scan the LIVE SceShellCore for the SceNpWsNetImpl vtable by its
++   * 13.60 inter-slot delta fingerprint, and print candidates (RVA + the 39 slot
++   * RVAs read from memory). Installs nothing. */
++  {
++    static const int DL[38] = {
++      0x20,0x30,0x40,0x40,0x10,0x20,0x10,0x20,0x10,0x10,0x20,0x10,0x10,0x20,0x20,0x20,
++      0x40,0x10,0x10,0x10,0x10,0x10,0x60,0x50,0x60,0x30,0x30,0x10,0x10,0x10,0x10,0x10,
++      0x10,0x10,0x10,0x10,0x10,0x10 };
++    pid_t spid = find_pid_by_name("SceShellCore");
++    uint64_t sbase = (spid > 0) ? (uint64_t)kernel_dynlib_mapbase_addr(spid, 0) : 0;
++    printf("scan: SceShellCore pid=%d base=0x%llx\n", (int)spid, (unsigned long long)sbase);
++    if (spid > 0 && sbase) {
++      const uint64_t SCAN_LO = 0x1000000ULL, SCAN_HI = 0x2400000ULL; /* data range holding the vtable */
++      const uint64_t CODE_LO = 0x80000ULL,   CODE_HI = 0x1c00000ULL; /* plausible method RVA range */
++      const size_t CH = 0x40000;
++      uint8_t *buf = malloc(CH);
++      struct { uint64_t rva; int score; uint64_t span; } top[6];
++      static uint64_t best[6][39];
++      for (int i = 0; i < 6; i++) { top[i].rva = 0; top[i].score = -1; top[i].span = 0; }
++      if (buf) {
++        for (uint64_t coff = SCAN_LO; coff < SCAN_HI; coff += (CH - 0x200)) {
++          if (mdbg_copyout(spid, (intptr_t)(sbase + coff), buf, CH) != 0) continue;
++          for (size_t o = 0; o + 39 * 8 <= CH; o += 8) {
++            uint64_t sl[39], mn = 0, mx = 0; int ok = 1;
++            for (int k = 0; k < 39; k++) {
++              uint64_t v; memcpy(&v, buf + o + k * 8, 8);
++              uint64_t r = v - sbase;
++              if (v < sbase || r < CODE_LO || r >= CODE_HI) { ok = 0; break; }
++              sl[k] = r; if (k == 0 || r < mn) mn = r; if (k == 0 || r > mx) mx = r;
++            }
++            if (!ok || mx - mn > 0x1000) continue;
++            int score = 0;
++            for (int k = 0; k < 38; k++) if ((long)sl[k + 1] - (long)sl[k] == DL[k]) score++;
++            if (score < 20) continue;
++            int m = -1;
++            for (int i = 0; i < 6; i++) if (score > top[i].score) { m = i; break; }
++            if (m >= 0) {
++              for (int i = 5; i > m; i--) { top[i] = top[i - 1]; memcpy(best[i], best[i - 1], sizeof(best[i])); }
++              top[m].rva = coff + o; top[m].score = score; top[m].span = mx - mn;
++              memcpy(best[m], sl, sizeof(sl));
++            }
++          }
++        }
++        free(buf);
++      }
++      for (int i = 0; i < 6; i++) {
++        if (top[i].score < 0) continue;
++        printf("scan: CAND rva=0x%llx score=%d/38 span=0x%llx\n",
++               (unsigned long long)top[i].rva, top[i].score, (unsigned long long)top[i].span);
++        for (int r = 0; r < 39; r += 8) {
++          char line[220]; int p = 0;
++          for (int k = r; k < r + 8 && k < 39; k++)
++            p += snprintf(line + p, sizeof(line) - p, "0x%llx, ", (unsigned long long)best[i][k]);
++          printf("scan:   %s\n", line);
++        }
++      }
++    }
++    printf("scan: done\n");
++    return 0;
++  }
++#endif
++#ifdef REBORN_STATUS_ONLY
++  /* Read-only compatibility check: forces --status regardless of how the loader
++   * starts the payload (elfldr passes argv[0] only). Installs nothing; just
++   * reports whether the hooks are present and which firmware vtable matched. */
++  mode_status = 1;
++#ifdef REBORN_STATUS_SOCK
++  /* Wait up to 45s for the PC to connect, then send the report to it. */
++  {
++    int ls = socket(AF_INET, SOCK_STREAM, 0);
++    if (ls >= 0) {
++      int one = 1;
++      setsockopt(ls, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
++      struct sockaddr_in a;
++      memset(&a, 0, sizeof(a));
++      a.sin_family = AF_INET;
++      a.sin_port = htons(REBORN_STATUS_PORT);
++      a.sin_addr.s_addr = htonl(INADDR_ANY);
++      if (bind(ls, (const struct sockaddr *)&a, sizeof(a)) == 0 && listen(ls, 1) == 0) {
++        fd_set rf;
++        FD_ZERO(&rf);
++        FD_SET(ls, &rf);
++        struct timeval tv = { 45, 0 };
++        if (select(ls + 1, &rf, NULL, NULL, &tv) > 0) {
++          int cs = accept(ls, NULL, NULL);
++          if (cs >= 0) { dup2(cs, 1); dup2(cs, 2); }
++        }
++      }
++    }
++  }
++#endif
++#endif
++
+   if (argc >= 2 && strcmp(argv[1], "--uninstall") == 0) {
+     mode_uninstall = 1;
+   } else if (argc >= 2 && strcmp(argv[1], "--status") == 0) {
+@@ -1095,7 +1265,14 @@
+   }
+ 
+   uint64_t np_cave_va    = np_base + NP_CAVE_OFFSET;
++#ifdef REBORN_FW_650
++  /* 6.50: libcurl has no page-slack for its cave, so place it in libSceNpManager
++   * right after np_cave_t (both fit in the 12544 B of padding). */
++  uint64_t curl_cave_va  = np_base + CURL_SUBCAVE_NP_OFFSET;
++  (void)curl_base;
++#else
+   uint64_t curl_cave_va  = curl_base + CURL_CAVE_OFFSET;
++#endif
+   uint64_t http2_cave_va = http2_base + HTTP2_CAVE_OFFSET;
+ 
+   np_cave_t cur_np;
